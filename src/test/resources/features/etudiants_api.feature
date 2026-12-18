@@ -10,6 +10,12 @@ Fonctionnalité: Gestion des étudiants via l'API
     Alors la réponse a le code 201
     Et la liste contient 1 étudiant
 
+  Scénario: Supprimer un étudiant
+    Soit l'étudiant "Sara Alaoui" avec l'email "sara@univ.ma" existe
+    Quand je supprime l'étudiant d'email "sara@univ.ma"
+    Alors la réponse a le code 204
+    Et la liste contient 0 étudiant
+
   Scénario: Refuser un email déjà utilisé
     Soit l'étudiant "Sara Alaoui" avec l'email "sara@univ.ma" existe
     Quand j'ajoute l'étudiant "Autre Nom" avec l'email "sara@univ.ma"

@@ -46,6 +46,19 @@ public class ApiSteps {
         reponse = client.send(requete, HttpResponse.BodyHandlers.ofString());
     }
 
+    @Quand("je supprime l'étudiant d'email {string}")
+    public void jeSupprimeLEtudiant(String email) throws Exception {
+        Etudiant etudiant = repository.findAll().stream()
+                .filter(candidat -> email.equals(candidat.getEmail()))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("Aucun étudiant trouvé avec l'email " + email));
+        HttpRequest requete = HttpRequest
+                .newBuilder(URI.create("http://localhost:" + port + "/api/etudiants/" + etudiant.getId()))
+                .DELETE()
+                .build();
+        reponse = client.send(requete, HttpResponse.BodyHandlers.ofString());
+    }
+
     @Alors("la réponse a le code {int}")
     public void laReponseALeCode(int code) {
         assertEquals(code, reponse.statusCode());
