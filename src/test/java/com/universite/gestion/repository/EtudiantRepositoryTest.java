@@ -6,9 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.universite.gestion.model.Etudiant;
+import java.util.Objects;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.test.context.ActiveProfiles;
 
@@ -37,8 +38,9 @@ class EtudiantRepositoryTest {
     @Test
     void unEtudiantSupprimeNApparaitPlusDansLaListe() {
         Etudiant etudiant = repository.saveAndFlush(new Etudiant("Sara Alaoui", "sara@univ.ma"));
+        Long etudiantId = Objects.requireNonNull(etudiant.getId());
 
-        repository.deleteById(etudiant.getId());
+        repository.deleteById(etudiantId);
 
         assertTrue(repository.findAll().isEmpty());
     }
